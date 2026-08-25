@@ -96,6 +96,7 @@ export async function init(): Promise<void> {
                 // 【A: 告诉外部 await init() 的地方：可以继续执行了】
                 // 【A: 这里不传参数因为 Promise<void> 表示不返回数据】
                 resolve();
+               
             },
         );
     });

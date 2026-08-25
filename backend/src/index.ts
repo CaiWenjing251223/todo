@@ -50,6 +50,8 @@ app.use(express.json());//把请求体的JSON字符串转成javascript对象
 // 中间件：提供静态文件
 app.use(express.static(__dirname + '/static'));
 //__dirname:当前文件所在目录，拼接路径'/static'
+//中间件的作用是：当请求的 URL 路径匹配 static 目录下的某个文件时，直接返回该文件的内容作为响应。
+//static 目录可能用于存放前端打包后的静态文件（如 index.html、.js、.css），或者空白占位。 .gitkeep 只是一个占位符，确保目录被 Git 保留，实际部署后不会被正常用户请求到。
 
 // 路由定义
 app.get('/api/greeting', getGreeting);
@@ -79,3 +81,4 @@ const gracefulShutdown = (): void => {
 process.on('SIGINT', gracefulShutdown);
 process.on('SIGTERM', gracefulShutdown);
 process.on('SIGUSR2', gracefulShutdown); // Sent by nodemon
+

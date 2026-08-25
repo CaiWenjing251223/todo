@@ -33,7 +33,7 @@ if (!rootElement) {//如果没找到 root 元素，报错。
     throw new Error('Failed to find root element');
 }
 
-const root = ReactDOM.createRoot(rootElement);//创建一个"根对象"，并且把react根放进根元素div里，它是 React 控制的入口
+const root = ReactDOM.createRoot(rootElement);//把React根放进根元素div里(rootElement就是那个div的对象），创建一个React的"根对象"root，React的根对象root是 React 控制的入口
 /**
  * 【疑问解答】这里的"根对象"是 React 的根对象吗？
  *

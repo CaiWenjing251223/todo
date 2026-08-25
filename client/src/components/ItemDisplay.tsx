@@ -7,6 +7,7 @@ import { faTrash } from '@fortawesome/free-solid-svg-icons/faTrash';
 import { faCheckSquare, faSquare } from '@fortawesome/free-regular-svg-icons';
 import './ItemDisplay.scss';
 import { TodoItem } from '../types';
+import { memo } from 'react';
 
 /**
  * ItemDisplay 组件 Props 类型
@@ -28,7 +29,8 @@ interface ItemDisplayProps {
  * - 切换完成/未完成状态
  * - 删除待办事项
  */
-export function ItemDisplay({ item, onItemUpdate, onItemRemoval }: ItemDisplayProps) {
+export const ItemDisplay = memo( function ItemDisplay({ item, onItemUpdate, onItemRemoval }: ItemDisplayProps) {
+    //当 item 对象本身（引用）没有变化，且 onItemUpdate、onItemRemoval 地址不变时，组件将跳过渲染。
     /**
      * 切换完成状态
      */
@@ -119,5 +121,6 @@ export function ItemDisplay({ item, onItemUpdate, onItemRemoval }: ItemDisplayPr
         </Container>
     );
 }
+);
 
 export default ItemDisplay;

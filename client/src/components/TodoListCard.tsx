@@ -19,7 +19,7 @@ export function TodoListCard() {// ← 这是父组件（当前组件）
     /**
      * 组件挂载时：从后端加载待办事项列表
      */
-    useEffect(() => {
+    useEffect(() => {//这是一个回调函数
         const fetchItems = async (): Promise<void> => {
             try {
                 const response: Response = await fetch('/api/items');//fetch是同步请求异步响应，不会阻塞fetchItems外后边的代码执行,await 会阻塞它自己所在函数
@@ -78,33 +78,26 @@ export function TodoListCard() {// ← 这是父组件（当前组件）
     /**
      * 更新待办事项
      */
-    const onItemUpdate = useCallback(
-        (updatedItem: TodoItem): void => {
-            if (items === null) return;
+    const onItemUpdate = useCallback((updatedItem: TodoItem) => {
+        setItems(prev => {
+            if (prev === null) return prev;
+            const index = prev.findIndex(i => i.id === updatedItem.id);
+            if (index === -1) return prev;
+            return [
+            ...prev.slice(0, index),
+            updatedItem,
+            ...prev.slice(index + 1),
+            ];
+        });
+        }, []);
 
-            const index = items.findIndex((i) => i.id === updatedItem.id);
-            if (index === -1) return;
-
-            setItems([
-                ...items.slice(0, index),
-                updatedItem,
-                ...items.slice(index + 1),
-            ]);
-        },
-        [items],
-    );
 
     /**
      * 删除待办事项
      */
-    const onItemRemoval = useCallback(
-        (removedItem: TodoItem): void => {
-            if (items === null) return;
-
-            setItems(items.filter((i) => i.id !== removedItem.id));
-        },
-        [items],
-    );
+    const onItemRemoval = useCallback((removedItem: TodoItem) => {
+        setItems(prev => (prev === null ? prev : prev.filter(i => i.id !== removedItem.id)));
+        }, []);
 
     // 加载中状态
     if (items === null) {

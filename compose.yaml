@@ -223,7 +223,7 @@ services:
       PMA_PASSWORD: secret
     labels:
       traefik.http.routers.phpmyadmin.rule: Host(`db.localhost`)
-      traefik.http.services.phpmyadmin.loadbalancer.server.port: 80
+      traefik.http.services.phpmyadmin.lo adbalancer.server.port: 80
 
 ###################################################
 # Volumes

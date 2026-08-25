@@ -11,7 +11,7 @@ import { TodoItem } from '../types';
 interface AddItemFormProps {
     /** 当新待办事项添加成功时的回调函数 */
     onNewItem: (item: TodoItem) => void;
-}//跟父组件说：若果你想从我这里更新东西，你必须传给我一个onNewItem函数，我会把新的item作为参数传给这个函数，这样你就知道要在web上渲染什么了。
+}//跟父组件说：若果你想从我这里更新item，你必须传给我一个onNewItem函数，我会把新的item作为参数传给这个函数，这样你就知道要在web上渲染什么了。
 
 /**
  * 添加待办事项表单组件
@@ -154,7 +154,7 @@ export const AddItemForm = memo(function AddItemForm({ onNewItem }: AddItemFormP
             <InputGroup className="mb-3">
                 {/* 输入框 */}
                 <Form.Control
-                    value={newItem}
+                    value={newItem}//初始值是空字符串，用户输入时会更新这个值，输入框显示的内容由 newItem 决定
                     // onChange：输入框的"内容变化触发器"，是触发条件
                     // 触发时机：用户每输入/删除一个字符、粘贴内容时都会触发
                     // 执行流程：用户输入 → 触发 onChange → 执行 handleInputChange

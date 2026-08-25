@@ -6,6 +6,6 @@ import * as db from '../persistence';
  * DELETE /api/items/:id
  */
 export default async (req: Request, res: Response): Promise<void> => {
-    await db.removeItem(req.params.id);
+    await db.removeItem(req.params.id as string);
     res.sendStatus(200);
 };
